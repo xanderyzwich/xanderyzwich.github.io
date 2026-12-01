@@ -7,9 +7,6 @@
     <meta name="Description" content="{{ renderData.description or description or metadata.description }}">
     <link rel="alternate" href="{{ metadata.feed.path | url }}" type="application/atom+xml" title="{{ metadata.title }}">
 
-    <!-- avoids a white flash before the inline stylesheet below runs -->
-    <style>html{background:#0b0a08;}</style>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -17,53 +14,46 @@
     <!-- code block style -->
     <link href="https://unpkg.com/prismjs@1.20.0/themes/prism-okaidia.css" rel="stylesheet"/>
 
+    <!-- The stylesheet compiled by Tailwind from src/styles/site.css. The
+         theme tokens in it come from src/css/theme.css, which is also served
+         on its own at /css/theme.css for the datapy docs. -->
+    <style>{% siteCss %}</style>
+
     <script defer src="https://kit.fontawesome.com/1b01ea6d0e.js" crossorigin="anonymous"></script>
 
   </head>
-  <body>
-    <!-- capture the CSS content as a Nunjucks variable -->
-    <!-- theme.css holds the shared tokens and must come first; it is also
-         served on its own at /css/theme.css for the datapy docs -->
-    {% set css %}
-      {% include '_site/css/theme.css' %}
-      {% include '_site/css/index.css' %}
-    {% endset %}
-    <!-- feed it through our cssmin filter to minify -->
-    <style>
-      {{ css | cssmin | safe }}
-    </style>
-
-    <header>
-      <div class="term-titlebar">
-        <span class="site-path">~/adventures-in-coding</span>
+  <body class="relative flex flex-col">
+    <header class="border-b border-edge bg-raised print:hidden">
+      <div class="flex items-center justify-between gap-[1em] border-b border-dashed border-edge px-4 py-[0.4em] text-[0.7rem] tracking-[0.08em] text-muted uppercase">
+        <span class="max-[600px]:hidden">~/adventures-in-coding</span>
         <!-- Easy to delete this line if you don't want it public -->
-        <span class="status">open to senior roles &middot; remote</span>
+        <span class="whitespace-nowrap text-green before:mr-[0.4em] before:align-[1px] before:text-[0.6rem] before:content-['●']">open to senior roles &middot; remote</span>
       </div>
-      <div class="term-row">
-        <a class="prompt-home" href="{{ '/' | url }}">
-          <span class="seg-user">corey</span><span class="seg-dollar">@</span><span class="seg-host">mccarty.dev</span><span class="seg-dollar">:~$</span> <span class="cursor">_</span>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-[0.85rem]">
+        <a class="whitespace-nowrap" href="{{ '/' | url }}">
+          <span class="text-green">corey</span><span class="text-muted">@</span><span class="text-cyan">mccarty.dev</span><span class="text-muted">:~$</span> <span class="inline-block animate-blink text-amber motion-reduce:animate-none">_</span>
         </a>
-        <ul class="nav">
+        <ul class="m-0 ml-auto flex list-none flex-wrap gap-x-[1.25em] gap-y-0 p-0">
           {%- for nav in collections.nav | reverse -%}
-          <li class="nav-item{% if nav.url == page.url %} nav-item-active{% endif %}"><a href="{{ nav.url | url }}">{{ nav.data.navtitle | lower }}</a></li>
+          <li><a class="border-b-0 text-[0.9rem] before:text-edge before:content-['--'] hover:text-cyan {% if nav.url == page.url %}font-semibold text-amber{% else %}font-medium text-muted{% endif %}" href="{{ nav.url | url }}">{{ nav.data.navtitle | lower }}</a></li>
           {%- endfor -%}
         </ul>
-        <span class='contact'>
-          <a aria-label="linkedin" href="https://linkedin.mccarty.dev"><i class="fab fa-linkedin"></i></a>
-          <a aria-label="dev dot to" href="https://devto.mccarty.dev"><i class="fab fa-dev"></i></a>
-          <a aria-label="github" href="https://github.mccarty.dev"><i class="fab fa-github"></i></a>
-          <a aria-label="email" href="mailto:Corey@McCarty.dev"><i class="fas fa-envelope"></i></a>
-          <a aria-label="phone number" href="tel:‪(901) 832-7968‬"><i class="fas fa-phone"></i>‬</a>
+        <span class="flex items-center gap-[0.9em] text-[1.05rem]">
+          <a class="border-b-0 text-muted hover:text-amber" aria-label="linkedin" href="https://linkedin.mccarty.dev"><i class="fab fa-linkedin"></i></a>
+          <a class="border-b-0 text-muted hover:text-amber" aria-label="dev dot to" href="https://devto.mccarty.dev"><i class="fab fa-dev"></i></a>
+          <a class="border-b-0 text-muted hover:text-amber" aria-label="github" href="https://github.mccarty.dev"><i class="fab fa-github"></i></a>
+          <a class="border-b-0 text-muted hover:text-amber" aria-label="email" href="mailto:Corey@McCarty.dev"><i class="fas fa-envelope"></i></a>
+          <a class="border-b-0 text-muted hover:text-amber" aria-label="phone number" href="tel:‪(901) 832-7968‬"><i class="fas fa-phone"></i>‬</a>
         </span>
       </div>
     </header>
 
-    <main{% if templateClass %} class="{{ templateClass }}"{% endif %}>
+    <main class="grow shrink-0 p-4 max-[600px]:mx-[10px] min-[601px]:mx-[5%] min-[992px]:mx-[10%] min-[1200px]:mx-[15%] print:mx-0{% if templateClass %} {{ templateClass }}{% endif %}">
       {{ content | safe }}
     </main>
 
-    <footer>
-      <p class="prompt-line"><span class="seg-user">corey</span>@<span class="seg-host">mccarty.dev</span>:~$ echo &quot;thanks for reading&quot;</p>
+    <footer class="w-full shrink-0 border-t border-edge bg-raised px-4 py-6 text-center text-[0.85rem] text-muted print:hidden">
+      <p class="m-0 mb-[0.6em] text-fg"><span class="text-green">corey</span>@<span class="text-cyan">mccarty.dev</span>:~$ echo &quot;thanks for reading&quot;</p>
       <p>&copy; {% year %} Corey McCarty &middot; Built with <a href="https://11ty.io">Eleventy</a></p>
     </footer>
 

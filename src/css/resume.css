@@ -1,5 +1,5 @@
-/* Resume page: uses the shared tokens from index.css (already loaded
-   in <head> before this stylesheet). On screen it's styled to match
+/* Resume page: uses the shared tokens from theme.css (compiled into the
+   stylesheet in <head>, before this one). On screen it's styled to match
    the terminal theme; @media print at the bottom forces clean
    black-on-white output so it prints/PDFs well for recruiters. */
 
