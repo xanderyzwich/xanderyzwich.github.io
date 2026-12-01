@@ -4,10 +4,11 @@
   "description": "A blog web site using the Eleventy static site generator adapted from the 11ty starter blog.",
   "scripts": {
     "build:css": "node scripts/theme.js && tailwindcss -i src/styles/site.css -o _build/site.css --minify",
-    "watch:css": "tailwindcss -i src/styles/site.css -o _build/site.css --watch=always",
-    "dev": "npm run build:css && (npm run watch:css & eleventy --serve)",
+    "watch:theme": "node scripts/theme.js --watch",
+    "watch:css": "node scripts/theme.js && tailwindcss -i src/styles/site.css -o _build/site.css --watch=always",
     "build": "npm run build:css && eleventy",
-    "watch": "npm run build:css && (npm run watch:css & eleventy --watch)",
+    "dev": "npm run build:css && (npm run watch:theme & npm run watch:css & eleventy --serve)",
+    "watch": "npm run build:css && (npm run watch:theme & npm run watch:css & eleventy --watch)",
     "debug": "npm run build:css && DEBUG=* eleventy"
   },
   "repository": {
