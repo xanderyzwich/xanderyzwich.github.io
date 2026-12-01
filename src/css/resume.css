@@ -5,11 +5,11 @@
 
 #resume {
   font-family: var(--font-mono);
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
+  background: var(--color-raised);
+  border: 1px solid var(--color-edge);
   border-radius: 6px;
   padding: 1.5em 1.75em;
-  color: var(--fg);
+  color: var(--color-fg);
 }
 #resume * {
   margin-top: 2px !important;
@@ -27,26 +27,26 @@
   font-weight: 700;
 }
 #resume h1 {
-  color: var(--amber);
+  color: var(--color-amber);
 }
 #resume h2 {
-  color: var(--amber);
+  color: var(--color-amber);
 }
 #resume h3 {
-  color: var(--cyan);
+  color: var(--color-cyan);
   font-weight: 600;
 }
 #resume h4 {
-  color: var(--fg);
+  color: var(--color-fg);
 }
 #resume h5 {
-  color: var(--muted);
+  color: var(--color-muted);
 }
 #resume h6 {
-  color: var(--muted);
+  color: var(--color-muted);
 }
 #resume p {
-  color: var(--fg);
+  color: var(--color-fg);
 }
 
 /* Margins by tag */
@@ -72,13 +72,13 @@
 #resume li {
   margin: 0 0 0.3em !important;
   padding: 0;
-  color: var(--fg);
+  color: var(--color-fg);
 }
 
 /* Contact icon next to the name */
 #title i {
   font-size: 1rem;
-  color: var(--cyan);
+  color: var(--color-cyan);
 }
 
 /* Print / PDF: force clean black-on-white regardless of the on-screen

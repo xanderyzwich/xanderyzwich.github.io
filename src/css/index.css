@@ -1,29 +1,13 @@
 /* ============================================================
    Adventures in Coding — amber-phosphor terminal theme
-   Token system: bg / bg-raised / bg-inset / border / fg / muted
-   plus amber (primary accent), cyan (links), green (status/ok),
-   red (warning). Everything else derives from these.
+   The colour and font tokens (--color-*, --font-mono) live in
+   theme.css, which base.njk inlines ahead of this file and which
+   is also published at /css/theme.css for the datapy docs.
+   Change a value there, not here.
    ============================================================ */
 
 :root {
   color-scheme: dark;
-
-  --bg: #0b0a08;
-  --bg-raised: #17140f;
-  --bg-inset: #0f0d0a;
-  --border: #2e2618;
-
-  --fg: #ede6d6;
-  --muted: #9a8f79;
-
-  --amber: #ffb000;
-  --amber-dim: #c98f2e;
-  --cyan: #7fd8d4;
-  --green: #8fbf6b;
-  --red: #e0645a;
-
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
-    'Liberation Mono', monospace;
 }
 
 * {
@@ -31,7 +15,7 @@
 }
 
 html {
-  background: var(--bg);
+  background: var(--color-night);
 }
 
 html,
@@ -41,10 +25,10 @@ body {
   height: 100%;
   font-family: var(--font-mono);
   font-size: 16px;
-  color: var(--fg);
+  color: var(--color-fg);
   background:
     radial-gradient(ellipse at top, rgba(255, 176, 0, 0.05), transparent 55%),
-    var(--bg);
+    var(--color-night);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -77,19 +61,19 @@ body::before {
 }
 
 ::selection {
-  background-color: var(--amber);
+  background-color: var(--color-amber);
   color: #14110a;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--color-amber);
   outline-offset: 2px;
 }
 
 /* Scrollbar */
 html {
-  scrollbar-color: var(--border) var(--bg);
+  scrollbar-color: var(--color-edge) var(--color-night);
   scrollbar-width: thin;
 }
 ::-webkit-scrollbar {
@@ -97,14 +81,14 @@ html {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: var(--color-night);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--color-edge);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--amber-dim);
+  background: var(--color-amber-dim);
 }
 
 /* ---------- Typography ---------- */
@@ -130,41 +114,41 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--fg);
+  color: var(--color-fg);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 h1 {
-  color: var(--amber);
+  color: var(--color-amber);
   text-shadow: 0 0 10px rgba(255, 176, 0, 0.25);
 }
 .fa-terminal {
-  color: var(--amber);
+  color: var(--color-amber);
 }
 
 a[href] {
-  color: var(--cyan);
+  color: var(--color-cyan);
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px dotted var(--cyan);
+  border-bottom: 1px dotted var(--color-cyan);
 }
 a[href]:hover {
-  color: var(--amber);
+  color: var(--color-amber);
   border-bottom-style: solid;
 }
 blockquote {
   margin: 1.25em 0;
 }
 blockquote p {
-  background: var(--bg-raised);
-  border-left: 3px solid var(--amber-dim);
+  background: var(--color-raised);
+  border-left: 3px solid var(--color-amber-dim);
   padding: 1em 1.25em;
-  color: var(--fg);
+  color: var(--color-fg);
   max-width: none;
 }
 hr {
   border: none;
-  border-top: 1px dashed var(--border);
+  border-top: 1px dashed var(--color-edge);
   margin: 1.5em 0;
 }
 table {
@@ -172,12 +156,12 @@ table {
   border-collapse: collapse;
 }
 table th {
-  color: var(--amber);
+  color: var(--color-amber);
   text-align: left;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--color-edge);
 }
 table td {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--color-edge);
 }
 table td,
 table th {
@@ -202,17 +186,17 @@ pre {
   hyphens: none;
   padding: 1em;
   margin: 0.75em 0;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border);
+  background-color: var(--color-inset);
+  border: 1px solid var(--color-edge);
   border-radius: 4px;
   overflow-x: auto;
 }
 :not(pre) > code {
-  background: var(--bg-inset);
-  border: 1px solid var(--border);
+  background: var(--color-inset);
+  border: 1px solid var(--color-edge);
   padding: 0.15em 0.4em;
   border-radius: 3px;
-  color: var(--amber);
+  color: var(--color-amber);
   font-size: 0.875em;
 }
 .highlight-line {
@@ -228,8 +212,8 @@ pre {
   display: none;
 }
 .highlight-line-isdir {
-  color: var(--muted);
-  background-color: var(--bg-raised);
+  color: var(--color-muted);
+  background-color: var(--color-raised);
 }
 .highlight-line-active {
   background-color: hsla(38, 40%, 30%, 0.35);
@@ -250,8 +234,8 @@ main :first-child {
   margin-top: 0;
 }
 header {
-  background: var(--bg-raised);
-  border-bottom: 1px solid var(--border);
+  background: var(--color-raised);
+  border-bottom: 1px solid var(--color-edge);
 }
 .term-titlebar {
   display: flex;
@@ -262,11 +246,11 @@ header {
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 1px dashed var(--border);
+  color: var(--color-muted);
+  border-bottom: 1px dashed var(--color-edge);
 }
 .term-titlebar .status {
-  color: var(--green);
+  color: var(--color-green);
   white-space: nowrap;
 }
 .term-titlebar .status::before {
@@ -285,7 +269,7 @@ header {
 
 .prompt-home {
   font-weight: 600;
-  color: var(--fg);
+  color: var(--color-fg);
   text-decoration: none;
   border-bottom: none;
   white-space: nowrap;
@@ -295,16 +279,16 @@ header {
   border-bottom: none;
 }
 .prompt-home .seg-user {
-  color: var(--green);
+  color: var(--color-green);
 }
 .prompt-home .seg-host {
-  color: var(--cyan);
+  color: var(--color-cyan);
 }
 .prompt-home .seg-path {
-  color: var(--amber);
+  color: var(--color-amber);
 }
 .prompt-home .seg-dollar {
-  color: var(--muted);
+  color: var(--color-muted);
 }
 
 .nav {
@@ -316,20 +300,20 @@ header {
   padding: 0;
 }
 .nav-item a[href] {
-  color: var(--muted);
+  color: var(--color-muted);
   font-weight: 500;
   font-size: 0.9rem;
   border-bottom: none;
 }
 .nav-item a[href]::before {
   content: "--";
-  color: var(--border);
+  color: var(--color-edge);
 }
 .nav-item a[href]:hover {
-  color: var(--cyan);
+  color: var(--color-cyan);
 }
 .nav-item-active a[href] {
-  color: var(--amber);
+  color: var(--color-amber);
   font-weight: 600;
 }
 
@@ -340,11 +324,11 @@ header {
   font-size: 1.05rem;
 }
 .contact a[href] {
-  color: var(--muted);
+  color: var(--color-muted);
   border-bottom: none;
 }
 .contact a[href]:hover {
-  color: var(--amber);
+  color: var(--color-amber);
 }
 
 header a[href],
@@ -354,19 +338,19 @@ footer a[href] {
 
 /* ---------- Terminal window (hero + reusable) ---------- */
 .terminal-window {
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
+  background: var(--color-raised);
+  border: 1px solid var(--color-edge);
   border-radius: 6px;
   overflow: hidden;
   margin: 0.5rem 0 2rem;
   box-shadow: 0 8px 30px -14px rgba(0, 0, 0, 0.7);
 }
 .terminal-window-bar {
-  background: var(--bg-inset);
+  background: var(--color-inset);
   padding: 0.5em 1em;
   font-size: 0.75rem;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-edge);
   letter-spacing: 0.04em;
 }
 .terminal-window-body {
@@ -374,16 +358,16 @@ footer a[href] {
 }
 .terminal-window .line {
   margin: 0 0 0.15em;
-  color: var(--fg);
+  color: var(--color-fg);
 }
 .terminal-window .line .prompt-mini {
-  color: var(--green);
+  color: var(--color-green);
   margin-right: 0.6em;
   user-select: none;
 }
 .terminal-window .output {
   margin: 0 0 1.1em;
-  color: var(--fg);
+  color: var(--color-fg);
   opacity: 0.92;
   max-width: 62ch;
   line-height: 1.7;
@@ -392,7 +376,7 @@ footer a[href] {
   margin-bottom: 0;
 }
 .terminal-window .output strong {
-  color: var(--amber);
+  color: var(--color-amber);
 }
 
 /* Blinking cursor, used live in header/hero + as a typing caret */
@@ -403,7 +387,7 @@ footer a[href] {
 }
 .cursor {
   display: inline-block;
-  color: var(--amber);
+  color: var(--color-amber);
   animation: blink 1s step-end infinite;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -425,7 +409,7 @@ footer a[href] {
   align-items: baseline;
   gap: 0.4em 0.75em;
   padding: 0.6em 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--color-edge);
 }
 .postlist-item:last-child {
   border-bottom: none;
@@ -436,9 +420,9 @@ footer a[href] {
   pointer-events: none;
   content: "" counter(start-from, decimal-leading-zero);
   font-size: 0.8125em;
-  color: var(--amber-dim);
+  color: var(--color-amber-dim);
   font-variant-numeric: tabular-nums;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--color-edge);
   padding-right: 0.6em;
   min-width: 2.4em;
   text-align: right;
@@ -449,22 +433,22 @@ footer a[href] {
 
 .postlist-date {
   font-size: 0.8125em;
-  color: var(--muted);
+  color: var(--color-muted);
   order: 2;
   font-variant-numeric: tabular-nums;
 }
 .postlist-link {
-  color: var(--amber);
+  color: var(--color-amber);
   font-weight: 600;
-  border-bottom: 1px dotted var(--amber-dim);
+  border-bottom: 1px dotted var(--color-amber-dim);
   order: 1;
 }
 .postlist-link:hover {
-  color: var(--cyan);
-  border-bottom-color: var(--cyan);
+  color: var(--color-cyan);
+  border-bottom-color: var(--color-cyan);
 }
 .postlist-item-active .postlist-link {
-  color: var(--cyan);
+  color: var(--color-cyan);
 }
 .postlist-link,
 .postlist-date {
@@ -488,7 +472,7 @@ p.description {
   flex-basis: 100%;
   order: 4;
   margin: 0.35em 0 0 3.2em;
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: 0.92em;
 }
 #tag-cloud {
@@ -506,10 +490,10 @@ a.tag {
   font-size: 0.75em;
   padding: 0.15em 0.5em;
   background: transparent;
-  border: 1px solid var(--amber-dim);
+  border: 1px solid var(--color-amber-dim);
   border-radius: 3px;
-  color: var(--amber-dim);
-  border-bottom: 1px solid var(--amber-dim) !important;
+  color: var(--color-amber-dim);
+  border-bottom: 1px solid var(--color-amber-dim) !important;
   font-weight: 500;
 }
 a.tag::before {
@@ -517,12 +501,12 @@ a.tag::before {
 }
 a[href].tag,
 a[href].tag:visited {
-  color: var(--amber-dim);
+  color: var(--color-amber-dim);
 }
 a[href].tag:hover {
-  background: var(--amber-dim);
-  color: var(--bg);
-  border-color: var(--amber-dim);
+  background: var(--color-amber-dim);
+  color: var(--color-night);
+  border-color: var(--color-amber-dim);
 }
 .contact a {
   padding-right: 0;
@@ -531,10 +515,10 @@ a[href].tag:hover {
 /* ---------- Warning callout ---------- */
 .warning {
   background: rgba(255, 176, 0, 0.1);
-  border: 1px solid var(--amber-dim);
+  border: 1px solid var(--color-amber-dim);
   border-radius: 4px;
   padding: 1em 1.1em;
-  color: var(--fg);
+  color: var(--color-fg);
 }
 .warning ol:only-child {
   margin: 0;
@@ -557,29 +541,29 @@ a[href].direct-link:focus,
 a[href].direct-link:focus:visited,
 :hover > a[href].direct-link,
 :hover > a[href].direct-link:visited {
-  color: var(--amber-dim);
+  color: var(--color-amber-dim);
 }
 
 /* ---------- Footer ---------- */
 footer {
   width: 100%;
   text-align: center;
-  background: var(--bg-raised);
-  border-top: 1px solid var(--border);
-  color: var(--muted);
+  background: var(--color-raised);
+  border-top: 1px solid var(--color-edge);
+  color: var(--color-muted);
   font-size: 0.85rem;
   padding: 1.5rem 1rem;
   flex-shrink: 0;
 }
 footer .prompt-line {
-  color: var(--fg);
+  color: var(--color-fg);
   margin: 0 0 0.6em;
 }
 footer .prompt-line .seg-user {
-  color: var(--green);
+  color: var(--color-green);
 }
 footer .prompt-line .seg-host {
-  color: var(--cyan);
+  color: var(--color-cyan);
 }
 .home :link:not(:hover),
 footer :link:not(:hover) {

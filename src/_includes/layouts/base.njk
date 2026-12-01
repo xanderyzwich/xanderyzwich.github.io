@@ -22,7 +22,10 @@
   </head>
   <body>
     <!-- capture the CSS content as a Nunjucks variable -->
+    <!-- theme.css holds the shared tokens and must come first; it is also
+         served on its own at /css/theme.css for the datapy docs -->
     {% set css %}
+      {% include '_site/css/theme.css' %}
       {% include '_site/css/index.css' %}
     {% endset %}
     <!-- feed it through our cssmin filter to minify -->
