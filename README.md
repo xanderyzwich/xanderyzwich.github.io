@@ -35,26 +35,48 @@ npm install
 
 ### 4. Edit _data/metadata.json
 
-### 5. Run Eleventy
+### 5. Build the site
+
+The site is built in two steps, both run by the npm scripts: Tailwind compiles
+the stylesheet, then Eleventy renders the pages. Running `npx eleventy` on its
+own fails on a fresh checkout because the compiled stylesheet does not exist
+yet.
 
 ```
-npx eleventy
+npm run build
 ```
 
-Or build and host locally for local development
+Or build and host locally for local development (rebuilds the CSS and the
+pages as you edit):
 ```
-npx eleventy --serve
+npm run dev
 ```
 
-Or build automatically when a template changes:
+Or build automatically when a file changes, without the local server:
 ```
-npx eleventy --watch
+npm run watch
 ```
 
 Or in debug mode:
 ```
-DEBUG=* npx eleventy
+npm run debug
 ```
+
+### Styling
+
+* The site is styled with [Tailwind CSS](https://tailwindcss.com/) v4. The
+  layouts in `src/_includes/` and the homepage use utility classes; posts are
+  markdown rendered without classes, so their elements (headings, lists, code
+  blocks, tags, the post list) are styled in `src/styles/site.css`.
+* `src/styles/site.css` is the Tailwind input. `npm run build:css` compiles it
+  to `_build/site.css`, which `base.njk` inlines into every page.
+* The colours and the font are theme tokens in `src/css/theme.css`, and
+  nowhere else. That file is published as-is at `/css/theme.css`, where the
+  [datapy docs](https://coreydmccarty.dev/datapy/) load it so the two sites
+  share one theme. `scripts/theme.js` turns it into the `@theme` block that
+  gives Tailwind utilities such as `bg-night` and `text-amber`. The token
+  names are shared with datapy: rename one in both places or not at all.
+* Tailwind needs Node 20 or newer (see `.nvmrc`).
 
 ### Implementation Notes
 

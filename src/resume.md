@@ -12,6 +12,8 @@ templateClass: tmpl-resume
 **Senior Software Engineer**
 *Distributed Data Infrastructure  |  Technical Direction  |  Platform Engineering*
 
+I write down what broke, turn it into a rule, and build the tooling that holds the line. At Summit that became the API and frontend standards the team builds against, and the AI frameworks other engineers now work inside. The checks in them have to prove they can fire before I'll trust a clean result.
+
 ## Experience
 
 ### Development Manager - Summit Professional Education
@@ -62,13 +64,14 @@ AWS (Lambda, SQS, Elastic Beanstalk, CloudWatch), Docker, Jenkins, GitHub Action
 Aurora MySQL, Oracle, SQL Server, Rocket UniVerse (Pick)
 
 ### Practices
-Microservices, Event-driven, REST, CI/CD, Caching, AI-assisted development (Claude, JetBrains AI Assistant)
+Microservices, Event-driven, REST, CI/CD, Caching, AI-assisted development (Claude, Claude Code, JetBrains AI Assistant, Claude Skills)
 
 ## Community & Talks
 
 + Code Connector (Volunteer, 2019-present): Mentor developers on coding, career strategy, and advancement. Co-designed and ran the Coding Dojo, a guided mob-programming meetup that built the confidence to land multiple developers their first job.
 + GitKon Talk: "[A Rising Tide Lifts All Boats](https://www.youtube.com/watch?v=RkCjN2zFcqs&t=6887s)"
 + GitKraken Blog: "[How to Nail Your First Full-Time Job Interview](https://www.gitkraken.com/blog/nail-your-first-development-interview)"
++ Blog: "[Building a Claude Skill Repo That Survives Routine Use](https://coreydmccarty.dev/posts/2026_07_16_building_a_skill_for_claude/)"
 
 ## Education
 

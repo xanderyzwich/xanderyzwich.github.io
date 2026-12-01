@@ -2,7 +2,6 @@ const { DateTime } = require("luxon");
 const fs = require("fs");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
 const pluginSyntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const CleanCSS = require("clean-css");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 
 module.exports = function(eleventyConfig) {
@@ -31,9 +30,11 @@ module.exports = function(eleventyConfig) {
     return array.slice(0, n);
   });
 
-  eleventyConfig.addFilter("cssmin", function(code) {
-    return new CleanCSS({}).minify(code).styles;
-  });
+  // The stylesheet Tailwind compiled (see "build:css" in package.json),
+  // inlined into every page by base.njk. Read from disk on each render so a
+  // rebuild picks up new CSS, and so the CSS is never parsed as a template.
+  eleventyConfig.addShortcode("siteCss", () => fs.readFileSync("_build/site.css", "utf8"));
+  eleventyConfig.addWatchTarget("./_build/site.css");
 
   eleventyConfig.addCollection("tagList", require("./_11ty/getTagList"));
 

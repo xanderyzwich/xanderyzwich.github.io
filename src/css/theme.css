@@ -1,0 +1,28 @@
+/* Shared amber-phosphor theme tokens for coreydmccarty.dev.
+
+   This file is the single source of the colours and font. It is inlined into
+   every page of this site (see _includes/layouts/base.njk) and is also served
+   at /css/theme.css, where the datapy docs (coreydmccarty.dev/datapy/) load
+   it to override their compiled-in fallback values.
+
+   The names are a contract with datapy and follow Tailwind v4's @theme
+   naming: rename a token in both places or not at all. Keep this file to a
+   single :root block of custom properties. */
+:root {
+  --color-night: #0b0a08;
+  --color-raised: #17140f;
+  --color-inset: #0f0d0a;
+  --color-edge: #2e2618;
+
+  --color-fg: #ede6d6;
+  --color-muted: #9a8f79;
+
+  --color-amber: #ffb000;
+  --color-amber-dim: #c98f2e;
+  --color-cyan: #7fd8d4;
+  --color-green: #8fbf6b;
+  --color-red: #e0645a;
+
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
