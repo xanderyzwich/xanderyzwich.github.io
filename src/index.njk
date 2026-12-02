@@ -8,7 +8,7 @@ tags:
   <div class="border-b border-edge bg-inset px-[1em] py-[0.5em] text-[0.75rem] tracking-[0.04em] text-muted">whoami.sh</div>
   <div class="px-[1.5em] pt-[1.25em] pb-[1.5em]">
     <p class="m-0 mb-[0.15em] text-fg"><span class="mr-[0.6em] text-green select-none">$</span> whoami</p>
-    <p class="m-0 mb-[1.1em] max-w-[62ch] leading-[1.7] text-fg opacity-92 last:mb-0"><strong class="text-amber" data-typewriter>{{ metadata.author.name }} — Senior Software Engineer</strong></p>
+    <h1 class="m-0 mb-[1.1em] max-w-[62ch] text-[1em] leading-[1.7] font-normal tracking-normal text-fg opacity-92 [text-shadow:none] last:mb-0"><strong class="text-amber" data-typewriter>{{ metadata.author.name }} — Senior Software Engineer</strong></h1>
 
     <p class="m-0 mb-[0.15em] text-fg"><span class="mr-[0.6em] text-green select-none">$</span> cat about.md</p>
     <p class="m-0 mb-[1.1em] max-w-[62ch] leading-[1.7] text-fg opacity-92 last:mb-0">I've spent twelve years being the person a system can't run without, holding the whole thing in my head and building things so growth never requires tearing them down and starting over. Deep technical ownership and leadership have never felt like two different jobs to me.</p>
@@ -18,23 +18,23 @@ tags:
   </div>
 </div>
 
-<h1><i class="fas fa-terminal" aria-hidden="true"></i> Featured Publications</h1>
+<h2 class="my-[0.67em] text-[2em] text-amber [text-shadow:0_0_10px_rgba(255,176,0,0.25)]"><i class="fas fa-terminal" aria-hidden="true"></i> Featured Publications</h2>
 <ul>
-  <li><h2><a href="https://www.gitkraken.com/blog/nail-your-first-development-interview">How to Nail Your First Full Time Job Interview</a> (GitKraken Blog)</h2>
-  <li><h2><a href="https://www.youtube.com/watch?v=RkCjN2zFcqs&t=6887s">A Rising Tide Lifts All Boats</a> (GitKon Talk)</h2>
+  <li><h3 class="my-[0.83em] text-[1.5em]"><a href="https://www.gitkraken.com/blog/nail-your-first-development-interview">How to Nail Your First Full Time Job Interview</a> (GitKraken Blog)</h3>
+  <li><h3 class="my-[0.83em] text-[1.5em]"><a href="https://www.youtube.com/watch?v=RkCjN2zFcqs&t=6887s">A Rising Tide Lifts All Boats</a> (GitKon Talk)</h3>
 </ul>
 
-<h1><i class="fas fa-terminal" aria-hidden="true"></i> Projects</h1>
+<h2 class="my-[0.67em] text-[2em] text-amber [text-shadow:0_0_10px_rgba(255,176,0,0.25)]"><i class="fas fa-terminal" aria-hidden="true"></i> Projects</h2>
 <ul>
-  <li><h2><a href="https://coreydmccarty.dev/datapy/">datapy</a> (query csv files with SQL, no database needed)</h2></li>
-  <li><h2><a href="https://coreydmccarty.dev/ai-job-search-kit/">ai-job-search-kit</a> (run a job search with an AI assistant, without losing context between sessions)</h2></li>
+  <li><h3 class="my-[0.83em] text-[1.5em]"><a href="https://coreydmccarty.dev/datapy/">datapy</a> (query csv files with SQL, no database needed)</h3></li>
+  <li><h3 class="my-[0.83em] text-[1.5em]"><a href="https://coreydmccarty.dev/ai-job-search-kit/">ai-job-search-kit</a> (run a job search with an AI assistant, without losing context between sessions)</h3></li>
 </ul>
 
-<h1><i class="fas fa-terminal" aria-hidden="true"></i> Featured Posts</h1>
+<h2 class="my-[0.67em] text-[2em] text-amber [text-shadow:0_0_10px_rgba(255,176,0,0.25)]"><i class="fas fa-terminal" aria-hidden="true"></i> Featured Posts</h2>
 <!-- Picks and blurbs live in src/_data/featured.json -->
 <ul>
   {%- for item in collections.featured %}
-  <li class="mb-8"><h2><a href="{{ item.post.url | url }}">{{ item.post.data.title }}</a></h2>
+  <li class="mb-8"><h3 class="my-[0.83em] text-[1.5em]"><a href="{{ item.post.url | url }}">{{ item.post.data.title }}</a></h3>
     <p>{{ item.blurb }}</p></li>
   {%- endfor %}
 </ul>
