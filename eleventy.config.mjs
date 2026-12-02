@@ -1,14 +1,17 @@
-const { DateTime } = require("luxon");
-const fs = require("fs");
-const pluginRss = require("@11ty/eleventy-plugin-rss");
-const pluginSyntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+import fs from "node:fs";
+import { DateTime } from "luxon";
+import pluginRss from "@11ty/eleventy-plugin-rss";
+import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+import getTagList from "./_11ty/getTagList.js";
 
-module.exports = function(eleventyConfig) {
+export default function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(pluginSyntaxHighlight);
-  eleventyConfig.addPlugin(syntaxHighlight);
-  eleventyConfig.setDataDeepMerge(true);
+
+  // Eleventy 0.10 ignored a Liquid filter it did not know; Eleventy 3 fails the
+  // build. The "Starting 11ty" post has Nunjucks code in a code block that
+  // Liquid evaluates (see that post), so keep the old behaviour for now.
+  eleventyConfig.setLiquidOptions({ strictFilters: false });
 
   eleventyConfig.addLayoutAlias("post", "layouts/post.njk");
 
@@ -47,14 +50,15 @@ module.exports = function(eleventyConfig) {
     )
   );
 
-  eleventyConfig.addCollection("tagList", require("./_11ty/getTagList"));
+  eleventyConfig.addCollection("tagList", getTagList);
 
   // The homepage's curated list. src/_data/featured.json holds the picks in
   // order, each a post's file name (without .md) and a one-line blurb.
   // A name that matches no post fails the build instead of dropping the entry.
   eleventyConfig.addCollection("featured", collection => {
     const posts = collection.getFilteredByTag("posts");
-    return require("./src/_data/featured.json").map(({ post, blurb }) => {
+    const featured = JSON.parse(fs.readFileSync("src/_data/featured.json", "utf8"));
+    return featured.map(({ post, blurb }) => {
       const match = posts.find(p => p.fileSlug === post);
       if (!match) {
         throw new Error(`src/_data/featured.json: no post named "${post}"`);
@@ -69,34 +73,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/img");
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
-
-  /* Markdown Plugins */
-  let markdownIt = require("markdown-it");
-  let options = {
-    html: true,
-    breaks: true,
-    linkify: true
-  };
-  let opts = {
-    permalink: true,
-    permalinkClass: "direct-link",
-    permalinkSymbol: "#"
-  };
-
-  eleventyConfig.setBrowserSyncConfig({
-    ui: false,
-    callbacks: {
-      ready: function(err, browserSync) {
-        const content_404 = fs.readFileSync('_site/404.html');
-
-        browserSync.addMiddleware("*", (req, res) => {
-          // Provides the 404 content without redirect.
-          res.write(content_404);
-          res.end();
-        });
-      }
-    }
-  });
 
   return {
     templateFormats: [
@@ -114,8 +90,6 @@ module.exports = function(eleventyConfig) {
 
     markdownTemplateEngine: "liquid",
     htmlTemplateEngine: "njk",
-    dataTemplateEngine: "njk",
-    passthroughFileCopy: true,
     dir: {
       input: "src",
       includes: "_includes",
@@ -123,4 +97,4 @@ module.exports = function(eleventyConfig) {
       output: "_site"
     }
   };
-};
+}
