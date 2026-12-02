@@ -38,6 +38,20 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addCollection("tagList", require("./_11ty/getTagList"));
 
+  // The homepage's curated list. src/_data/featured.json holds the picks in
+  // order, each a post's file name (without .md) and a one-line blurb.
+  // A name that matches no post fails the build instead of dropping the entry.
+  eleventyConfig.addCollection("featured", collection => {
+    const posts = collection.getFilteredByTag("posts");
+    return require("./src/_data/featured.json").map(({ post, blurb }) => {
+      const match = posts.find(p => p.fileSlug === post);
+      if (!match) {
+        throw new Error(`src/_data/featured.json: no post named "${post}"`);
+      }
+      return { post: match, blurb };
+    });
+  });
+
   // Used in the footer: {% year %}
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 

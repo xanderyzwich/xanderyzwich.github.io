@@ -30,9 +30,13 @@ tags:
   <li><h2><a href="https://coreydmccarty.dev/ai-job-search-kit/">ai-job-search-kit</a> (run a job search with an AI assistant, without losing context between sessions)</h2></li>
 </ul>
 
-<h1><i class="fas fa-terminal" aria-hidden="true"></i> Latest 3 Posts</h1>
+<h1><i class="fas fa-terminal" aria-hidden="true"></i> Featured Posts</h1>
+<!-- Picks and blurbs live in src/_data/featured.json -->
+<ul>
+  {%- for item in collections.featured %}
+  <li class="mb-8"><h2><a href="{{ item.post.url | url }}">{{ item.post.data.title }}</a></h2>
+    <p>{{ item.blurb }}</p></li>
+  {%- endfor %}
+</ul>
 
-{% set postslist = collections.posts | head(-3) %}
-{% include "postslist.njk" %}
-
-<p>More posts can be found in <a href="{{ '/posts/' | url }}">the archive</a>.</p>
+<p><a href="{{ '/posts/' | url }}">All posts →</a></p>
