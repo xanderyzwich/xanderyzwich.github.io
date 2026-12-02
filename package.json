@@ -9,7 +9,8 @@
     "build": "npm run build:css && eleventy",
     "dev": "npm run build:css && (npm run watch:theme & npm run watch:css & eleventy --serve)",
     "watch": "npm run build:css && (npm run watch:theme & npm run watch:css & eleventy --watch)",
-    "debug": "npm run build:css && DEBUG=* eleventy"
+    "debug": "npm run build:css && DEBUG=* eleventy",
+    "test": "node --test scripts/sitemap.test.cjs"
   },
   "repository": {
     "type": "git",

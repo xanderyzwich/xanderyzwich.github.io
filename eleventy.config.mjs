@@ -3,6 +3,7 @@ import { DateTime } from "luxon";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import getTagList from "./_11ty/getTagList.js";
+import { generateSitemap, generateSitemapIndex } from "./scripts/sitemap.cjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
@@ -39,16 +40,28 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("siteCss", () => fs.readFileSync("_build/site.css", "utf8"));
   eleventyConfig.addWatchTarget("./_build/site.css");
 
-  // The pages that belong in sitemap-blog.xml: real content pages only.
-  // Generated tag pages, the page list, the 404 page and non-HTML output
-  // (feed, robots.txt, the sitemaps themselves) are left out.
-  eleventyConfig.addFilter("sitemapPages", pages =>
-    pages.filter(page =>
-      page.outputPath.endsWith(".html") &&
-      !/^\/(tags|page-list)\//.test(page.url) &&
-      page.url !== "/404.html"
-    )
-  );
+  // Sitemaps, written once a production build has finished (scripts/sitemap.cjs
+  // explains what they contain). sitemap-blog.xml lists this site's own pages;
+  // sitemap_index.xml points to it and to the sitemaps datapy and
+  // ai-job-search-kit publish themselves, each under its own path. The base
+  // URL comes from src/_data/metadata.json; SITE_BASE_URL overrides it.
+  eleventyConfig.on("eleventy.after", ({ dir, results, runMode, outputMode }) => {
+    if (runMode !== "build" || outputMode !== "fs") return;
+    const { url: baseUrl } = JSON.parse(fs.readFileSync("src/_data/metadata.json", "utf8"));
+    const blog = generateSitemap({
+      baseUrl,
+      outputDir: dir.output,
+      pages: results.map(({ outputPath, inputPath }) => ({ outputPath, source: inputPath })),
+      exclude: [/^\/tags\//, /^\/page-list\//, "/404.html"],
+      file: "sitemap-blog.xml",
+    });
+    generateSitemapIndex({
+      baseUrl,
+      outputDir: dir.output,
+      sitemaps: ["/sitemap-blog.xml", "/datapy/sitemap.xml", "/ai-job-search-kit/sitemap.xml"],
+    });
+    console.log(`[sitemap] ${blog.count} pages in sitemap-blog.xml, ${blog.withLastmod} with a last-modified date`);
+  });
 
   eleventyConfig.addCollection("tagList", getTagList);
 
