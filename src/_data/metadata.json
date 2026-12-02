@@ -11,6 +11,11 @@
   },
   "author": {
     "name": "Corey McCarty",
-    "email": "Corey@McCarty.dev"
+    "email": "Corey@McCarty.dev",
+    "sameAs": [
+      "https://www.linkedin.com/in/coreydmccarty/",
+      "https://github.com/xanderyzwich"
+    ],
+    "jobTitle": "Senior Software Engineer"
   }
 }

@@ -1,0 +1,59 @@
+{#- Search and sharing metadata for <head>. Included by layouts/base.njk.
+    Everything comes from front matter (title, description, date) and
+    _data/metadata.json; set `noindex: true` in a page's front matter to keep
+    it out of search results (tag pages, the page list and the 404 page do). -#}
+{%- set pageTitle = (title + " | " + metadata.title) if title else metadata.title -%}
+{%- set pageDescription = description or metadata.description -%}
+{%- set isPost = "posts" in (tags or []) -%}
+{%- set canonical = metadata.url + (page.url | replace("/", "", 1)) -%}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDescription }}">
+{%- if noindex %}
+<meta name="robots" content="noindex,follow">
+{%- else %}
+<link rel="canonical" href="{{ canonical }}">
+{%- endif %}
+
+<meta property="og:site_name" content="{{ metadata.title }}">
+<meta property="og:title" content="{{ title or metadata.title }}">
+<meta property="og:description" content="{{ pageDescription }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+{%- if isPost %}
+<meta property="article:published_time" content="{{ page.date | dateToRfc3339 }}">
+<meta property="article:author" content="{{ metadata.author.name }}">
+{%- endif %}
+<meta name="twitter:card" content="summary">
+
+{%- set person = {
+  "@type": "Person",
+  "name": metadata.author.name,
+  "url": metadata.url,
+  "jobTitle": metadata.author.jobTitle,
+  "sameAs": metadata.author.sameAs
+} %}
+{%- if isPost %}
+{%- set modified = page.inputPath | sourceModified %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": pageDescription,
+  "url": canonical,
+  "mainEntityOfPage": canonical,
+  "datePublished": page.date | dateToRfc3339,
+  "dateModified": modified or (page.date | dateToRfc3339),
+  "keywords": tags | reject("equalto", "posts") | join(", "),
+  "author": { "@type": "Person", "name": metadata.author.name, "url": metadata.url }
+} | jsonLd | safe }}</script>
+{%- elif page.url == "/" %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    person,
+    { "@type": "WebSite", "name": metadata.title, "url": metadata.url, "description": metadata.description, "author": { "@type": "Person", "name": metadata.author.name } }
+  ]
+} | jsonLd | safe }}</script>
+{%- elif page.url in ["/about/", "/resume/"] %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "Person", "name": person.name, "url": person.url, "jobTitle": person.jobTitle, "sameAs": person.sameAs } | jsonLd | safe }}</script>
+{%- endif %}

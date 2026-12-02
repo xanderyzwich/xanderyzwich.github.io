@@ -3,7 +3,7 @@ import { DateTime } from "luxon";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import getTagList from "./_11ty/getTagList.js";
-import { generateSitemap, generateSitemapIndex } from "./scripts/sitemap.cjs";
+import { generateSitemap, generateSitemapIndex, lastModified } from "./scripts/sitemap.cjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
@@ -33,6 +33,19 @@ export default function (eleventyConfig) {
 
     return array.slice(0, n);
   });
+
+  // Structured data: serialised so that a "<" in a title can never close the
+  // <script> element it is printed into.
+  eleventyConfig.addFilter("jsonLd", data => JSON.stringify(data).replace(/</g, "\\u003c"));
+
+  // When a page's source file last changed, from git: the same date the
+  // sitemap reports, so the two agree. Only on a production build, so that
+  // `npm run dev` does not run git for every page on every edit.
+  let production = false;
+  eleventyConfig.on("eleventy.before", ({ runMode }) => {
+    production = runMode === "build";
+  });
+  eleventyConfig.addFilter("sourceModified", inputPath => (production ? lastModified(inputPath) : null));
 
   // The stylesheet Tailwind compiled (see "build:css" in package.json),
   // inlined into every page by base.njk. Read from disk on each render so a
@@ -84,7 +97,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
   eleventyConfig.addPassthroughCopy("src/img");
-  eleventyConfig.addPassthroughCopy("src/css");
+  // Published stylesheets only. src/css/markdown-preview.css is for VS Code's
+  // markdown preview (a user setting points at it), so it is not copied.
+  eleventyConfig.addPassthroughCopy("src/css/theme.css");
+  eleventyConfig.addPassthroughCopy("src/css/resume.css");
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
 
   return {

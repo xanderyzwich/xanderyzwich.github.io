@@ -97,6 +97,24 @@ the rules, and `npm test` runs its tests.
   override it, for example `SITE_BASE_URL=http://localhost:8080 npm run build`.
 * The sitemaps are only written by `npm run build`, not by `dev` or `watch`.
 
+### Search metadata
+
+`src/_includes/seo.njk`, included from `layouts/base.njk`, writes the title,
+description, canonical link, Open Graph tags and JSON-LD for every page. It
+reads front matter (`title`, `description`, `date`) and `src/_data/metadata.json`
+(the author's `jobTitle` and `sameAs` profile links); there is nothing to
+maintain per page beyond a good `description:` on each post.
+
+* Set `noindex: true` in a page's front matter to keep it out of search
+  results. It also drops the canonical link. Tag pages, the page list and the
+  404 page do this; keep it in step with the exclusions in the sitemap.
+* The canonical address is built the same way as the sitemap's, so the two
+  always agree.
+* Posts get `BlogPosting` data whose `dateModified` comes from git, like the
+  sitemap's `<lastmod>`. The homepage gets `Person` and `WebSite`; about and
+  resume get `Person`. The email address is deliberately not published.
+* There is no share image yet; `og:image` is left out until there is one.
+
 ### Implementation Notes
 
 * `about/index.md` shows how to add a content page.
