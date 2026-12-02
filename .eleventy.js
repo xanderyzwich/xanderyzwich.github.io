@@ -36,6 +36,17 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addShortcode("siteCss", () => fs.readFileSync("_build/site.css", "utf8"));
   eleventyConfig.addWatchTarget("./_build/site.css");
 
+  // The pages that belong in sitemap-blog.xml: real content pages only.
+  // Generated tag pages, the page list, the 404 page and non-HTML output
+  // (feed, robots.txt, the sitemaps themselves) are left out.
+  eleventyConfig.addFilter("sitemapPages", pages =>
+    pages.filter(page =>
+      page.outputPath.endsWith(".html") &&
+      !/^\/(tags|page-list)\//.test(page.url) &&
+      page.url !== "/404.html"
+    )
+  );
+
   eleventyConfig.addCollection("tagList", require("./_11ty/getTagList"));
 
   // The homepage's curated list. src/_data/featured.json holds the picks in

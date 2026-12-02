@@ -1,0 +1,16 @@
+---
+permalink: /sitemap_index.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{#- The index of every sitemap on coreydmccarty.dev. This site writes only
+    sitemap-blog.xml; datapy and ai-job-search-kit publish their own, under
+    their own paths (a sitemap may only list URLs at or below its location).
+    The list lives in src/_data/sitemaps.json. -#}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for sitemap in sitemaps %}
+  <sitemap>
+    <loc>{{ sitemap }}</loc>
+  </sitemap>
+{%- endfor %}
+</sitemapindex>
