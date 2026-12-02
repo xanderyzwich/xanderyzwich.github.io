@@ -97,7 +97,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
   eleventyConfig.addPassthroughCopy("src/img");
-  eleventyConfig.addPassthroughCopy("src/css");
+  // Published stylesheets only. src/css/markdown-preview.css is for VS Code's
+  // markdown preview (a user setting points at it), so it is not copied.
+  eleventyConfig.addPassthroughCopy("src/css/theme.css");
+  eleventyConfig.addPassthroughCopy("src/css/resume.css");
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
 
   return {
