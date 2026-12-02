@@ -9,7 +9,8 @@
     "build": "npm run build:css && eleventy",
     "dev": "npm run build:css && (npm run watch:theme & npm run watch:css & eleventy --serve)",
     "watch": "npm run build:css && (npm run watch:theme & npm run watch:css & eleventy --watch)",
-    "debug": "npm run build:css && DEBUG=* eleventy"
+    "debug": "npm run build:css && DEBUG=* eleventy",
+    "test": "node --test scripts/sitemap.test.cjs"
   },
   "repository": {
     "type": "git",
@@ -26,14 +27,12 @@
   },
   "homepage": "https://github.com/xanderyzwich/xanderyzwich.github.io#readme",
   "devDependencies": {
-    "@11ty/eleventy": "^0.10.0",
-    "@11ty/eleventy-plugin-rss": "^1.0.9",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^3.2.2",
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@fortawesome/fontawesome-free": "^5.15.4",
     "@tailwindcss/cli": "^4.3.5",
     "luxon": "^1.25.0",
-    "markdown-it": "^8.4.2",
-    "markdown-it-anchor": "^5.3.0",
     "tailwindcss": "^4.3.5"
   }
 }

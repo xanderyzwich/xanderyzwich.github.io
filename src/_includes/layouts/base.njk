@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ renderData.title or title or metadata.title }}</title>
-    <meta name="Description" content="{{ renderData.description or description or metadata.description }}">
+    <title>{{ title or metadata.title }}</title>
+    <meta name="Description" content="{{ description or metadata.description }}">
     <link rel="alternate" href="{{ metadata.feed.path | url }}" type="application/atom+xml" title="{{ metadata.title }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
           <a class="border-b-0 text-muted hover:text-amber" aria-label="dev dot to" href="https://devto.mccarty.dev"><i class="fab fa-dev"></i></a>
           <a class="border-b-0 text-muted hover:text-amber" aria-label="github" href="https://github.mccarty.dev"><i class="fab fa-github"></i></a>
           <a class="border-b-0 text-muted hover:text-amber" aria-label="email" href="mailto:Corey@McCarty.dev"><i class="fas fa-envelope"></i></a>
-          <a class="border-b-0 text-muted hover:text-amber" aria-label="phone number" href="tel:‪(901) 832-7968‬"><i class="fas fa-phone"></i>‬</a>
+          <a class="border-b-0 text-muted hover:text-amber" aria-label="phone number" href="tel:+19018327968"><i class="fas fa-phone"></i></a>
         </span>
       </div>
     </header>

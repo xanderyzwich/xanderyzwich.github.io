@@ -1,0 +1,22 @@
+[
+  {
+    "post": "2026_07_16_building_a_skill_for_claude",
+    "blurb": "How to keep a repository of AI-assistant skills trustworthy past the first month: the failure modes I hit building one for my team and one for myself, and the habits that fixed them."
+  },
+  {
+    "post": "2020_05_27_mentoring",
+    "blurb": "What several mentors taught me about making mentoring work: both people have to keep growing, and communication skill is something to practice, not something to assume of senior developers."
+  },
+  {
+    "post": "2022_03_10_perfection_vs_completion",
+    "blurb": "Why choosing a tool or approach and committing to it beats debating which is best, written while modernizing a Java Server Pages site into a Nuxt/Vue front end with a Spring Boot back end."
+  },
+  {
+    "post": "2022_08_30_gitkracken_hacktoberfest",
+    "blurb": "A walkthrough for first-time open source contributors: forking a project and keeping the fork in sync with upstream, using GitKraken."
+  },
+  {
+    "post": "2020_04_20_testing_difficulties",
+    "blurb": "Why \"just adopt TDD\" does not fix testing on a large legacy system: the real bottlenecks on a team that owned 16 applications acting as one, and how we worked through them."
+  }
+]

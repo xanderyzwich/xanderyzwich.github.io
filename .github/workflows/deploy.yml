@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history: the sitemap's last-modified dates come from git, and
+          # a shallow clone would give every page the date of the latest commit.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4

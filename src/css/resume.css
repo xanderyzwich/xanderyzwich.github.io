@@ -85,6 +85,16 @@
    dark theme. Recruiters print this — no one wants to burn ink on an
    amber terminal background. */
 @media print {
+  /* keep a heading with the lines under it, and never split a bullet
+     across two pages */
+  #resume h2,
+  #resume h3,
+  #resume h4 {
+    break-after: avoid;
+  }
+  #resume li {
+    break-inside: avoid;
+  }
   #resume {
     background: #fff !important;
     border: none !important;
