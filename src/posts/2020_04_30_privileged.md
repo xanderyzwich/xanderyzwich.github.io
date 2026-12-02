@@ -1,5 +1,5 @@
 ---  
-title: I Am Privilieged  
+title: I Am Privileged  
 description: Privilege and diversity are quite complex and often times difficult to understand until we can obtain context outside of our own.  
 date: 2020-04-30  
 tags:  
